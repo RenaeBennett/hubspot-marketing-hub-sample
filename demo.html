@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Live Demo | HubSpot Marketing Hub: Sample Event Campaign Build</title>
+<style>
+:root{--ink:#1f2a37;--side:#17283b;--acc:#0f9d8a;--gold:#c8962e;--bg:#f3f5f8;--line:#dde2e9;--mut:#66727f}
+*{box-sizing:border-box}body{margin:0;font:14px -apple-system,'Segoe UI',Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg)}
+.app{display:grid;grid-template-columns:200px 1fr;min-height:100vh}
+nav{background:var(--side);color:#cfd8e3;padding:16px 0}
+nav h1{font-size:14px;color:#fff;padding:0 16px 12px;margin:0;border-bottom:1px solid #2b4058}
+nav small{display:block;font-weight:400;color:#8fa2b6;margin-top:3px}
+nav a{display:block;padding:11px 16px;cursor:pointer;border-left:3px solid transparent}
+nav a.on,nav a:hover{background:#1f3650;color:#fff;border-left-color:var(--acc)}
+main{padding:20px;min-width:0}
+.banner{background:#fff7e0;border:1px solid #ecd48a;border-radius:8px;padding:9px 12px;margin-bottom:16px;font-size:13px}
+h2{margin:0 0 14px;font-size:20px}.card{background:#fff;border:1px solid var(--line);border-radius:8px;padding:16px;margin-bottom:14px}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+.kpi .n{font-size:26px;font-weight:700}.kpi .l{color:var(--mut);font-size:12px}
+table{width:100%;border-collapse:collapse}th,td{padding:8px;border-bottom:1px solid var(--line);text-align:right}th:first-child,td:first-child{text-align:left}th{background:#f8f9fb;font-size:12px;color:var(--mut)}
+.bar{height:12px;background:var(--acc);border-radius:3px}.br{display:grid;grid-template-columns:110px 1fr 40px;gap:8px;align-items:center;margin:6px 0}
+label{display:block;font-weight:600;margin:10px 0 4px;font-size:13px}input,select{width:100%;padding:9px;border:1px solid #b9c1cb;border-radius:6px;font-size:14px}
+button{background:var(--acc);color:#fff;border:0;border-radius:6px;padding:10px 16px;font-weight:700;cursor:pointer;margin-top:12px}
+.lp{max-width:640px}.hero{background:linear-gradient(135deg,#17283b,#2a5a7c);color:#fff;border-radius:8px 8px 0 0;padding:26px}
+.hero h3{margin:0 0 4px;font-size:24px}
+.wf{display:grid;gap:8px}.node{background:#fff;border:2px solid var(--line);border-left:5px solid var(--side);border-radius:6px;padding:10px 12px;transition:.25s}
+.node.hit{border-color:var(--acc);background:#e9f8f5}.node.off{opacity:.45}
+.branch{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.log{background:#101c2a;color:#9fe3d6;font:12px monospace;padding:10px;border-radius:6px;min-height:60px;white-space:pre-wrap}
+.tabs button{background:#e8ecf1;color:var(--ink);margin:0 6px 0 0}.tabs button.on{background:var(--side);color:#fff}
+.pill{display:inline-block;padding:2px 8px;border-radius:10px;font-size:11px;font-weight:700}.p1{background:#fde9c2;color:#7a5200}.p2{background:#e3e8ee;color:#3d4a58}
+.mail{border:1px solid var(--line);border-radius:6px;padding:14px;background:#fff}
+@media(max-width:640px){.app{grid-template-columns:1fr}nav{display:flex;overflow-x:auto;padding:0}nav h1{display:none}nav a{white-space:nowrap;border-left:0;border-bottom:3px solid transparent}nav a.on{border-bottom-color:var(--acc)}}
+</style></head><body><div class="app">
+<nav><h1>Campaign Console<small>Sample demo</small></h1>
+<a data-v="dash" class="on">Dashboard</a><a data-v="page">Landing page</a><a data-v="mail">Emails</a><a data-v="flow">Workflow</a><a data-v="lists">Contacts</a></nav>
+<main>
+<div class="banner"><b>Mock demo, fictional data.</b> This is an original interface I designed to show an event campaign end to end. It is not a screenshot of, or affiliated with, any software product, client or employer. Go to <b>Landing page</b>, submit the form, then check the other tabs. <a href="index.html">Back to case study</a></div>
+<div id="v"></div></main></div>
+<script>
+const S={sources:{"Email":[300,96,70],"LinkedIn ads":[2400,54,34],"Facebook ads":[1100,27,12],"Partner referral":[600,25,17],"Direct / other":[600,10,5]},
+contacts:[],log:"No submissions yet. Submit the form on the Landing page.",last:null,mail:0};
+const PRI=["Elected official","Economic development","Broker or developer"];
+const tot=()=>{let s=0,r=0,l=0;for(const k in S.sources){s+=S.sources[k][0];r+=S.sources[k][1];l+=S.sources[k][2]}return{s,r,l}};
+const m=n=>"$"+n.toFixed(2),esc=t=>String(t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const V={
+dash(){const t=tot(),mx=Math.max(...Object.values(S.sources).map(x=>x[1]));
+return `<h2>Campaign dashboard</h2><div class="grid">${[[t.r,"Registrations"],[t.l,"Leads"],["$"+t.s.toLocaleString(),"Total spend"],[m(t.s/t.r),"Cost per registration"],[m(t.s/t.l),"Cost per lead"]].map(k=>`<div class="card kpi"><div class="n">${k[0]}</div><div class="l">${k[1]}</div></div>`).join("")}</div>
+<div class="card"><b>Registrations by source</b>${Object.entries(S.sources).map(([k,v])=>`<div class="br"><span>${k}</span><div><div class="bar" style="width:${v[1]/mx*100}%"></div></div><span>${v[1]}</span></div>`).join("")}</div>
+<div class="card" style="overflow-x:auto"><b>Spend and cost per lead</b><table><tr><th>Source</th><th>Spend</th><th>Registrations</th><th>Leads</th><th>Cost per lead</th></tr>${Object.entries(S.sources).map(([k,v])=>`<tr><td>${k}</td><td>$${v[0].toLocaleString()}</td><td>${v[1]}</td><td>${v[2]}</td><td>${m(v[0]/v[2])}</td></tr>`).join("")}<tr><th>Total</th><th>$${t.s.toLocaleString()}</th><th>${t.r}</th><th>${t.l}</th><th>${m(t.s/t.l)}</th></tr></table></div>
+<p style="color:var(--mut)">Starting figures are invented sample data. Demo submissions add to them, and a lead is a registrant in a priority role.</p>`},
+page(){return `<h2>Landing page</h2><div class="card lp" style="padding:0"><div class="hero"><div style="font-size:12px;letter-spacing:.08em;opacity:.8">APRIL 15, 2027 | BIRMINGHAM, AL</div><h3>Southern Storefront Summit</h3>Bring the right retailers to your Main Street.</div>
+<form id="f" style="padding:20px"><label>First name</label><input id="fn" required><label>Last name</label><input id="ln" required><label>Work email</label><input id="em" type="email" required>
+<label>Organization</label><input id="org" required><label>Your role</label><select id="role"><option>Elected official</option><option>City or county staff</option><option>Economic development</option><option>Downtown or Main Street director</option><option>Broker or developer</option><option>Other</option></select>
+<label>Traffic source (demo only: stands in for the tracking link)</label><select id="src">${Object.keys(S.sources).map(k=>`<option>${k}</option>`).join("")}</select>
+<button>Register</button></form></div>`},
+mail(){const E=[["Invite | Week 1","Save the date: Southern Storefront Summit, April 15","Retailers decide fast. One day in Birmingham will show you how to be ready when they call. See the agenda and register for the early-bird rate.","Register now"],
+["Reminder | Weeks 5 and 7","Early-bird ends Friday | Your seat at the Summit","Early-bird pricing closes Friday. Registered already? Your agenda, venue and parking details are below.","Secure your seat"],
+["Follow-up | Day after event","Thank you, and your Summit takeaways","Thank you for joining us. Here are the slides, a short recap and a way to book a 20-minute follow-up conversation.","Get the recap"]];
+const e=E[S.mail];return `<h2>Email sequence</h2><div class="tabs">${E.map((x,i)=>`<button class="${i==S.mail?"on":""}" data-m="${i}">${x[0]}</button>`).join("")}</div>
+<div class="card" style="margin-top:12px"><div style="color:var(--mut);font-size:12px">SUBJECT</div><b>${e[1]}</b><div class="mail" style="margin-top:10px"><p>Hi {{first_name}},</p><p>${e[2]}</p><button style="margin:0">${e[3]}</button></div></div>`},
+flow(){const c=S.last,p=c&&PRI.includes(c.role);const cls=(a)=>c?(a?"node hit":"node off"):"node";
+return `<h2>Registration workflow</h2><div class="wf"><div class="${c?"node hit":"node"}"><b>Trigger:</b> Contact submits the registration form</div>
+<div class="${c?"node hit":"node"}">Set lifecycle stage to Lead. Set lead source from the tracking link.</div><div class="${c?"node hit":"node"}">Send confirmation email with calendar invite</div>
+<div class="node"><b>Branch: contact role</b></div><div class="branch"><div class="${cls(p)}"><b>Priority role</b><br>Add to Priority list. Create follow-up task due in 2 business days.</div><div class="${cls(c&&!p)}"><b>All other roles</b><br>Add to General attendee list.</div></div>
+<div class="${c?"node hit":"node"}">Wait until 3 days before event, then send reminder email</div><div class="node">After event: attendees get follow-up email and score bump. No-shows get the recording.</div></div>
+<div class="card" style="margin-top:14px"><b>Run log</b><div class="log">${esc(S.log)}</div></div>`},
+lists(){const row=c=>`<tr><td>${esc(c.name)}</td><td>${esc(c.org)}</td><td>${esc(c.role)}</td><td>${esc(c.src)}</td></tr>`;const P=S.contacts.filter(c=>PRI.includes(c.role)),G=S.contacts.filter(c=>!PRI.includes(c.role));
+const T=(a)=>a.length?`<table><tr><th>Name</th><th>Organization</th><th>Role</th><th>Source</th></tr>${a.map(row).join("")}</table>`:"<p style='color:var(--mut)'>Empty. Submit the form to add contacts.</p>";
+return `<h2>Contacts and lists</h2><div class="card"><b>Priority leads</b> <span class="pill p1">${P.length}</span>${T(P)}</div><div class="card"><b>General attendees</b> <span class="pill p2">${G.length}</span>${T(G)}</div>`}};
+function go(v){document.querySelectorAll("nav a").forEach(a=>a.classList.toggle("on",a.dataset.v==v));const el=document.getElementById("v");el.innerHTML=V[v]();
+if(v=="page")document.getElementById("f").onsubmit=ev=>{ev.preventDefault();const g=i=>document.getElementById(i).value.trim();
+const c={name:g("fn")+" "+g("ln"),org:g("org"),role:document.getElementById("role").value,src:document.getElementById("src").value};
+const pr=PRI.includes(c.role);S.contacts.unshift(c);S.sources[c.src][1]++;if(pr)S.sources[c.src][2]++;S.last=c;
+S.log=`Form submitted: ${c.name}\nLifecycle stage set to Lead. Source: ${c.src}\nConfirmation email queued\nRole "${c.role}" -> ${pr?"Priority list, task created (due in 2 business days)":"General attendee list"}\nReminder scheduled for 3 days before event`;
+el.innerHTML=`<h2>You are registered</h2><div class="card">Thank you, ${esc(g("fn"))}. A confirmation email is on its way (simulated).<br><br>Now check the <b>Workflow</b>, <b>Contacts</b> and <b>Dashboard</b> tabs to see what happened behind the scenes.</div>`};
+if(v=="mail")el.querySelectorAll("[data-m]").forEach(b=>b.onclick=()=>{S.mail=+b.dataset.m;go("mail")})}
+document.querySelectorAll("nav a").forEach(a=>a.onclick=()=>go(a.dataset.v));go("dash");
+</script></body></html>
